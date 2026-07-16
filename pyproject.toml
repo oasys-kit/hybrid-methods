@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shadow-hybrid-methods"
+version = "1.0.28"
+description = "Hybrid Methods, combining raytracing with wave optics"
+readme = "README.md"
+
+# TODO: the old setup.py said license='BSD', which is not a valid SPDX id and does
+# not say WHICH BSD. Confirm against the repo's LICENSE file / source headers.
+license = "BSD-3-Clause"
+# license = "BSD-2-Clause"      # <- alternative, if that is what is meant
+# license-files = ["LICENSE"]   # <- uncomment if a LICENSE file exists in the repo
+
+authors = [
+    { name = "Luca Rebuffi", email = "lrebuffi@anl.gov" },
+    { name = "Xianbo Shi" },
+]
+maintainers = [
+    { name = "Luca Rebuffi", email = "lrebuffi@anl.gov" },
+]
+keywords = [
+    "x-ray",
+    "synchrotron radiation",
+    "wavefront propagation",
+    "ray tracing",
+    "surface metrology",
+    "simulation",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Environment :: Plugins",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Visualization",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+]
+dependencies = [
+    "setuptools",
+    "numpy",
+    "scipy",
+    "srxraylib>=1.0.68",
+    "syned>=1.0.57",
+    "wofry>=1.0.36",
+    "wofryimpl>=1.0.38",
+]
+
+[project.urls]
+Homepage = "https://github.com/oasys-kit/hybrid-methods"
+Download = "https://github.com/oasys-kit/hybrid-methods"
+
+[tool.setuptools]
+include-package-data = true
+zip-safe = true
+packages = [
+    "hybrid_methods",
+    "hybrid_methods.coherence",
+    "hybrid_methods.fresnel_zone_plate",
+    "hybrid_methods.fresnel_zone_plate.simulator",
+    "hybrid_methods.undulator",
+    "hybrid_methods.util",
+]
