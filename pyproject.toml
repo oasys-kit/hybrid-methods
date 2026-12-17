@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "shadow-hybrid-methods"
-version = "1.0.28"
+version = "1.0.29"
 description = "Hybrid Methods, combining raytracing with wave optics"
 readme = "README.md"
 
@@ -44,10 +44,10 @@ dependencies = [
     "setuptools",
     "numpy",
     "scipy",
-    "srxraylib>=1.0.68",
+    "srxraylib>=1.0.72",
     "syned>=1.0.57",
     "wofry>=1.0.36",
-    "wofryimpl>=1.0.38",
+    "wofryimpl>=1.0.42",
 ]
 
 [project.urls]
