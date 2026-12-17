@@ -1231,10 +1231,9 @@ class AbstractHybridScreen():
             z_coord           = wavefront.get_coordinate_y()
             complex_amplitude = wavefront.get_complex_amplitude()
 
-            for i in range(0, x_coord.shape[0]):
-                for j in range(0, z_coord.shape[0]):
-                    interpolated = calculation_parameters.wIray_2D.interpolate_value(x_coord[i], z_coord[j])
-                    complex_amplitude[i, j] = numpy.sqrt(interpolated if interpolated > 0.0 else 0.0)
+            x_grid, z_grid = numpy.meshgrid(x_coord, z_coord, indexing='ij')
+            interpolated   = calculation_parameters.wIray_2D.interpolate_value(x_grid.ravel(), z_grid.ravel()).reshape(x_grid.shape)
+            complex_amplitude[:, :] = numpy.sqrt(numpy.clip(interpolated, 0.0, None))
 
         except IndexError:
             raise Exception("Unexpected Error during interpolation: try reduce Number of bins for I(Tangential) histogram")
@@ -1277,9 +1276,9 @@ class AbstractHybridScreen():
                                                       min_scale_value_y = -(image_n_pts_z - 1) / 2 * delta_z,
                                                       max_scale_value_y =(image_n_pts_z - 1) / 2 * delta_z)
 
-        for i in range(0, dif_xpzp.shape()[0]):
-            for j in range(0, dif_xpzp.shape()[1]):
-                dif_xpzp.set_z_value(i, j, numpy.absolute(propagated_wavefront.get_interpolated_complex_amplitude(dif_xpzp.x_coord[i], dif_xpzp.y_coord[j]))**2)
+        xp_grid, zp_grid = numpy.meshgrid(dif_xpzp.x_coord, dif_xpzp.y_coord, indexing='ij')
+        dif_values = numpy.absolute(propagated_wavefront.get_interpolated_complex_amplitude(xp_grid.ravel(), zp_grid.ravel())) ** 2
+        dif_xpzp.set_z_values(dif_values.reshape(xp_grid.shape))
 
         dif_xpzp.set_scale_from_range(0,
                                       -(image_n_pts_x - 1) / 2 * delta_x / focallength_ff,
